@@ -2,6 +2,8 @@ import Button from "../../common/Button/Button";
 import CourseCard from "./components/CourseCard/CourseCard";
 import SearchBar from "./components/SearchBar/SearchBar";
 
+import { ADD_NEW_COURSE_TEXT } from "../../constants";
+
 interface CoursesProps {
     courses: Array<{
         id: string;
@@ -33,7 +35,10 @@ function Courses({ courses, authors }: CoursesProps) {
                     authorsList={authors}
                 />
             ))}
-            <Button buttonText="Add new course" />
+            <Button
+                buttonText={ADD_NEW_COURSE_TEXT}
+                className="primary-button"
+            />
         </>
     );
 }

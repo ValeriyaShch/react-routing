@@ -2,6 +2,10 @@ import Button from "../../../../common/Button/Button";
 import { getCourseDuration } from "../../../../helpers/getCourseDuration";
 import { formatCreationDate } from "../../../../helpers/formatCreationDate";
 
+import { SHOW_COURSE_TEXT } from "../../../../constants";
+
+import "./courseCard.css";
+
 interface CourseCardProps {
     id: string;
     title: string;
@@ -39,14 +43,33 @@ function CourseCard({
     return (
         <article className="course-card">
             <div>
-                <h1>{title}</h1>
-                <p>{description}</p>
+                <h1 className="course-card-title">{title}</h1>
+                <p className="course-card-desc">{description}</p>
             </div>
             <div>
-                <p>Authors: {getAuthorsNames(authors)}</p>
-                <p>Duration: {getCourseDuration(duration)}</p>
-                <p>Created: {formatCreationDate(creationDate)}</p>
-                <Button buttonText="SHOW COURSE" onClick={handleShowCourse} />
+                <p className="course-card-info course-card-authors">
+                    Authors:{" "}
+                    <span className="course-card-value">
+                        {getAuthorsNames(authors)}
+                    </span>
+                </p>
+                <p className="course-card-info">
+                    Duration:{" "}
+                    <span className="course-card-value">
+                        {getCourseDuration(duration)}
+                    </span>
+                </p>
+                <p className="course-card-info">
+                    Created:{" "}
+                    <span className="course-card-value">
+                        {formatCreationDate(creationDate)}
+                    </span>
+                </p>
+                <Button
+                    buttonText={SHOW_COURSE_TEXT}
+                    onClick={handleShowCourse}
+                    className="primary-button"
+                />
             </div>
         </article>
     );

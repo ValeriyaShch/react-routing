@@ -47,3 +47,8 @@ export const mockedAuthorsList = [
         name: "Valentina Larina",
     },
 ];
+
+export const LOGIN_TEXT = "LOGIN";
+export const LOGOUT_TEXT = "LOGOUT";
+export const SHOW_COURSE_TEXT = "SHOW COURSE";
+export const ADD_NEW_COURSE_TEXT = "ADD NEW COURSE";

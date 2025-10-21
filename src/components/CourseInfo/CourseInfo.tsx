@@ -40,10 +40,6 @@ function CourseInfo({
 
     return (
         <div className="course-info">
-            <Button
-                buttonText="< Back to courses"
-                onClick={handleBackToCourses}
-            />
             <h1>{title}</h1>
             <div className="course-details">
                 <p>
@@ -63,6 +59,7 @@ function CourseInfo({
                 <h2>Description</h2>
                 <p>{description}</p>
             </div>
+            <Button buttonText="BACK" onClick={handleBackToCourses} />
         </div>
     );
 }

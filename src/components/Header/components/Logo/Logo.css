@@ -1,0 +1,11 @@
+.logo {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+}
+
+.logo:hover {
+    opacity: 0.8;
+}
