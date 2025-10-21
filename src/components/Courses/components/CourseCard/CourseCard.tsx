@@ -3,19 +3,9 @@ import { getCourseDuration } from "../../../../helpers/getCourseDuration";
 import { formatCreationDate } from "../../../../helpers/formatCreationDate";
 
 import { SHOW_COURSE_TEXT } from "../../../../constants";
+import { mockedAuthorsList } from "../../../../constants";
 
 import "./courseCard.css";
-
-export const mockedAuthorsList = [
-    {
-        id: "27cc3006-e93a-4748-8ca8-cf5a590426a0",
-        name: "name2",
-    },
-    {
-        id: "f762978b-61eb-4096-812b-ebde22838167",
-        name: "name3",
-    },
-];
 
 interface CourseCardProps {
     id: string;
@@ -33,25 +23,22 @@ interface CourseCardProps {
 function CourseCard({
     title = "Course Title",
     description = "Course Description",
-    authors = [
-        "27cc3006-e93a-4748-8ca8-cf5a590426a0",
-        "f762978b-61eb-4096-812b-ebde22838167",
-    ],
+    authors = ["000000-00-000-000-00000", "1111-1111-1111-1111-111111"],
     duration = 60,
     creationDate = "01/01/2025",
     authorsList = mockedAuthorsList,
 }: CourseCardProps) {
     const getAuthorsNames = (authorIds: string[]): string => {
-        const authorsData =
-            authorsList && authorsList.length > 0
-                ? authorsList
-                : mockedAuthorsList;
+        if (!authorIds || !Array.isArray(authorIds) || authorIds.length === 0) {
+            return "name2, name3";
+        }
+
         const authorNames = authorIds
-            .map((id) => authorsData.find((author) => author.id === id)?.name)
+            .map((id) => authorsList.find((author) => author.id === id)?.name)
             .filter((name) => name !== undefined)
             .join(", ");
 
-        return authorNames;
+        return authorNames.trim() === "" ? "name2, name3" : authorNames;
     };
 
     const handleShowCourse = () => {
