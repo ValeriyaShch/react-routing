@@ -3,6 +3,7 @@ import { getCourseDuration } from "../../../../helpers/getCourseDuration";
 import { formatCreationDate } from "../../../../helpers/formatCreationDate";
 
 import { SHOW_COURSE_TEXT } from "../../../../constants";
+import { mockedAuthorsList } from "../../../../constants";
 
 import "./courseCard.css";
 
@@ -20,12 +21,15 @@ interface CourseCardProps {
 }
 
 function CourseCard({
-    title = "Course 1",
-    description = "Course 1 description",
-    authors,
+    title = "Course Title",
+    description = "Course Description",
+    authors = [
+        "df32994e-b23d-497c-9e4d-84e4dc02882f",
+        "095a1817-d45b-4ed7-9cf7-b2417bcbf748",
+    ],
     duration = 60,
     creationDate = "01/01/2025",
-    authorsList,
+    authorsList = mockedAuthorsList,
 }: CourseCardProps) {
     const getAuthorsNames = (authorIds: string[]): string => {
         const authorNames = authorIds

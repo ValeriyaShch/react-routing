@@ -20,8 +20,8 @@ interface CourseInfoProps {
 
 function CourseInfo({
     id,
-    title = "Course Title",
-    description = "Course Description",
+    title = "Course 1",
+    description = "Course 1 description",
     duration = 60,
     authors = [
         "df32994e-b23d-497c-9e4d-84e4dc02882f",
