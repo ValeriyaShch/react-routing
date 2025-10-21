@@ -23,10 +23,7 @@ function CourseInfo({
     title = "Course 1",
     description = "Course 1 description",
     duration = 60,
-    authors = [
-        "df32994e-b23d-497c-9e4d-84e4dc02882f",
-        "095a1817-d45b-4ed7-9cf7-b2417bcbf748",
-    ],
+    authors = ["000000-00-000-000-00000", "1111-1111-1111-1111-111111"],
     creationDate = "01/01/2025",
     authorsList = mockedAuthorsList,
 }: CourseInfoProps) {

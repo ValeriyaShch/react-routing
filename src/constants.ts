@@ -46,6 +46,14 @@ export const mockedAuthorsList = [
         id: "095a1817-d45b-4ed7-9cf7-b2417bcbf748",
         name: "Valentina Larina",
     },
+    {
+        id: "000000-00-000-000-00000",
+        name: "name2",
+    },
+    {
+        id: "1111-1111-1111-1111-111111",
+        name: "name3",
+    },
 ];
 
 export const LOGIN_TEXT = "LOGIN";
