@@ -3,8 +3,6 @@ import Button from "../../common/Button/Button";
 import { getCourseDuration } from "../../helpers/getCourseDuration";
 import { formatCreationDate } from "../../helpers/formatCreationDate";
 
-import { mockedAuthorsList } from "../../constants";
-
 interface CourseInfoProps {
     id: string;
     title: string;
@@ -25,7 +23,16 @@ function CourseInfo({
     duration = 60,
     authors = ["000000-00-000-000-00000", "1111-1111-1111-1111-111111"],
     creationDate = "01/01/2025",
-    authorsList = mockedAuthorsList,
+    authorsList = [
+        {
+            id: "000000-00-000-000-00000",
+            name: "name2",
+        },
+        {
+            id: "1111-1111-1111-1111-111111",
+            name: "name3",
+        },
+    ],
 }: CourseInfoProps) {
     const getAuthorsNames = (authorIds: string[]): string => {
         const authorNames = authorIds
