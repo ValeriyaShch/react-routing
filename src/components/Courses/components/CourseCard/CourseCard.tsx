@@ -20,11 +20,11 @@ interface CourseCardProps {
 }
 
 function CourseCard({
-    title,
-    description,
+    title = "Course 1",
+    description = "Course 1 description",
     authors,
-    duration,
-    creationDate,
+    duration = 60,
+    creationDate = "01/01/2025",
     authorsList,
 }: CourseCardProps) {
     const getAuthorsNames = (authorIds: string[]): string => {

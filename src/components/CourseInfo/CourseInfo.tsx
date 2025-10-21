@@ -18,11 +18,11 @@ interface CourseInfoProps {
 
 function CourseInfo({
     id,
-    title,
-    description,
-    duration,
+    title = "Course Title",
+    description = "Course Description",
+    duration = 60,
     authors,
-    creationDate,
+    creationDate = "01/01/2025",
     authorsList,
 }: CourseInfoProps) {
     const getAuthorsNames = (authorIds: string[]): string => {
@@ -32,10 +32,6 @@ function CourseInfo({
             .join(", ");
 
         return authorNames;
-    };
-
-    const handleBackToCourses = () => {
-        console.log("Back to courses");
     };
 
     return (
@@ -59,7 +55,7 @@ function CourseInfo({
                 <h2>Description</h2>
                 <p>{description}</p>
             </div>
-            <Button buttonText="BACK" onClick={handleBackToCourses} />
+            <Button buttonText="BACK" />
         </div>
     );
 }
