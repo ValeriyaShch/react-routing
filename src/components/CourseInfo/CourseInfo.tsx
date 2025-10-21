@@ -3,7 +3,7 @@ import Button from "../../common/Button/Button";
 import { getCourseDuration } from "../../helpers/getCourseDuration";
 import { formatCreationDate } from "../../helpers/formatCreationDate";
 
-const mockedAuthorsList = [
+export const mockedAuthorsList = [
     {
         id: "27cc3006-e93a-4748-8ca8-cf5a590426a0",
         name: "name2",
@@ -40,8 +40,13 @@ function CourseInfo({
     authorsList = mockedAuthorsList,
 }: CourseInfoProps) {
     const getAuthorsNames = (authorIds: string[]): string => {
+        const authorsData =
+            authorsList && authorsList.length > 0
+                ? authorsList
+                : mockedAuthorsList;
+
         const authorNames = authorIds
-            .map((id) => authorsList.find((author) => author.id === id)?.name)
+            .map((id) => authorsData.find((author) => author.id === id)?.name)
             .filter((name) => name !== undefined)
             .join(", ");
 
