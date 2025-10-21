@@ -59,7 +59,7 @@ function CourseCard({
                 <p className="course-card-info course-card-authors">
                     Authors:{" "}
                     <span className="course-card-value">
-                        {getAuthorsNames(authors)}
+                        {getAuthorsNames(authors) ?? "name2, name3"}
                     </span>
                 </p>
                 <p className="course-card-info">

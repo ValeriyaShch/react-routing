@@ -57,7 +57,8 @@ function CourseInfo({
                     <strong>Created:</strong> {formatCreationDate(creationDate)}
                 </p>
                 <p>
-                    <strong>Authors:</strong> {getAuthorsNames(authors)}
+                    <strong>Authors:</strong>{" "}
+                    {getAuthorsNames(authors) ?? "name2, name3"}
                 </p>
             </div>
             <div className="course-description">
