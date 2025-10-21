@@ -6,6 +6,17 @@ import { SHOW_COURSE_TEXT } from "../../../../constants";
 
 import "./courseCard.css";
 
+const mockedAuthorsList = [
+    {
+        id: "27cc3006-e93a-4748-8ca8-cf5a590426a0",
+        name: "name2",
+    },
+    {
+        id: "f762978b-61eb-4096-812b-ebde22838167",
+        name: "name3",
+    },
+];
+
 interface CourseCardProps {
     id: string;
     title: string;
@@ -22,19 +33,13 @@ interface CourseCardProps {
 function CourseCard({
     title = "Course Title",
     description = "Course Description",
-    authors = ["000000-00-000-000-00000", "1111-1111-1111-1111-111111"],
+    authors = [
+        "27cc3006-e93a-4748-8ca8-cf5a590426a0",
+        "f762978b-61eb-4096-812b-ebde22838167",
+    ],
     duration = 60,
     creationDate = "01/01/2025",
-    authorsList = [
-        {
-            id: "000000-00-000-000-00000",
-            name: "name2",
-        },
-        {
-            id: "1111-1111-1111-1111-111111",
-            name: "name3",
-        },
-    ],
+    authorsList = mockedAuthorsList,
 }: CourseCardProps) {
     const getAuthorsNames = (authorIds: string[]): string => {
         const authorNames = authorIds
@@ -59,7 +64,7 @@ function CourseCard({
                 <p className="course-card-info course-card-authors">
                     Authors:{" "}
                     <span className="course-card-value">
-                        {getAuthorsNames(authors) ?? "name2, name3"}
+                        {getAuthorsNames(authors)}
                     </span>
                 </p>
                 <p className="course-card-info">
