@@ -28,6 +28,13 @@ function Login({ onBackToRegistration }: LoginProps) {
             ...prevData,
             [name]: value,
         }));
+
+        if (errors[name as keyof typeof errors]) {
+            setErrors((prevErrors) => ({
+                ...prevErrors,
+                [name]: "",
+            }));
+        }
     };
 
     const handleSubmit = (event: React.FormEvent) => {

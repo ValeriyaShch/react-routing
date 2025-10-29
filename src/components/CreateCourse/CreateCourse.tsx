@@ -37,7 +37,7 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
     });
 
     const [allAuthors, setAllAuthors] = useState<Author[]>([
-        { id: generateId(), name: "Author One" },
+        { id: generateId(), name: "John Doe" },
         { id: generateId(), name: "Author Two" },
     ]);
 
@@ -98,7 +98,7 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
         if (formData.authorName.trim().length < 2) {
             setErrors((prev) => ({
                 ...prev,
-                authorName: "Author name must be at least 2 characters",
+                authorName: "Author name should be at least 2 characters",
             }));
             return;
         }
@@ -251,9 +251,8 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
 
                         <div className="create-course-time">
                             <span className="duration-numbers">
-                                {formatDuration(formData.duration)}
+                                {formatDuration(formData.duration)} hours
                             </span>
-                            <span className="duration-text"> hours</span>
                         </div>
                     </div>
 
