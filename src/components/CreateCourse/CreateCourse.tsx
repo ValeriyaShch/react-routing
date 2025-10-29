@@ -1,7 +1,7 @@
 import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import AuthorItem from "../AuthorItem/AuthorItem";
 import generateId from "../../helpers/generateId";
 import {
@@ -19,9 +19,10 @@ interface Author {
 
 interface CreateCourseProps {
     onCreateCourse: (course: any) => void;
+    onCancel?: () => void;
 }
 
-function CreateCourse({ onCreateCourse }: CreateCourseProps) {
+function CreateCourse({ onCreateCourse, onCancel }: CreateCourseProps) {
     const [formData, setFormData] = useState({
         title: "",
         description: "",
@@ -42,6 +43,26 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
     ]);
 
     const [courseAuthors, setCourseAuthors] = useState<Author[]>([]);
+    const [isSubmitted, setIsSubmitted] = useState(false);
+
+    useEffect(() => {
+        if (isSubmitted) {
+            setFormData({
+                title: "",
+                description: "",
+                duration: "",
+                authorName: "",
+            });
+            setCourseAuthors([]);
+            setErrors({
+                title: "",
+                description: "",
+                duration: "",
+                authorName: "",
+            });
+            setIsSubmitted(false);
+        }
+    }, [isSubmitted]);
 
     const formatDuration = (minutes: string): string => {
         const mins = parseInt(minutes) || 0;
@@ -148,6 +169,10 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
             duration: "",
             authorName: "",
         });
+
+        if (onCancel) {
+            onCancel();
+        }
     };
 
     const handleSubmit = (event: React.FormEvent) => {
@@ -192,23 +217,8 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
 
         onCreateCourse(newCourse);
 
-        setTimeout(() => {
-            setFormData({
-                title: "",
-                description: "",
-                duration: "",
-                authorName: "",
-            });
-
-            setCourseAuthors([]);
-
-            setErrors({
-                title: "",
-                description: "",
-                duration: "",
-                authorName: "",
-            });
-        }, 0);
+        // Замість прямого очищення, встановити флаг
+        setIsSubmitted(true);
 
         console.log("Course created with data:", newCourse);
     };
@@ -340,18 +350,24 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
 
                     <div>
                         <h3 className="authors-list-title">Authors List</h3>
-                        <ul>
-                            {allAuthors.map((author) => (
-                                <AuthorItem
-                                    key={author.id}
-                                    id={author.id}
-                                    name={author.name}
-                                    onButtonClick={handleAddAuthorToCourse}
-                                    onDelete={handleDeleteAuthor}
-                                    showAddButton={true}
-                                />
-                            ))}
-                        </ul>
+                        {allAuthors.length === 0 ? (
+                            <p className="author-empty-list">
+                                Author list is empty
+                            </p>
+                        ) : (
+                            <ul>
+                                {allAuthors.map((author) => (
+                                    <AuthorItem
+                                        key={author.id}
+                                        id={author.id}
+                                        name={author.name}
+                                        onButtonClick={handleAddAuthorToCourse}
+                                        onDelete={handleDeleteAuthor}
+                                        showAddButton={true}
+                                    />
+                                ))}
+                            </ul>
+                        )}
                     </div>
                 </div>
                 <div className="create-course-actions">
