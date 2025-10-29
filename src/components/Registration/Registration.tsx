@@ -1,4 +1,4 @@
-import { LOGIN_TEXT } from "../../constants";
+import { REGISTER_TEXT } from "../../constants";
 
 import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
@@ -107,7 +107,7 @@ function Registration() {
                 </div>
 
                 <Button
-                    buttonText={LOGIN_TEXT}
+                    buttonText={REGISTER_TEXT}
                     className="primary-button"
                     type="submit"
                 />

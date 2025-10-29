@@ -4,6 +4,11 @@ import Button from "../../common/Button/Button";
 import { useState } from "react";
 import AuthorItem from "../AuthorItem/AuthorItem";
 import generateId from "../../helpers/generateId";
+import {
+    CREATE_AUTHOR_TEXT,
+    CREATE_COURSE_TEXT,
+    CANCEL_TEXT,
+} from "../../constants";
 
 import "./createcourse.css";
 
@@ -12,7 +17,11 @@ interface Author {
     name: string;
 }
 
-function CreateCourse() {
+interface CreateCourseProps {
+    onCreateCourse: (course: any) => void; 
+}
+
+function CreateCourse({ onCreateCourse }: CreateCourseProps) {
     const [formData, setFormData] = useState({
         title: "",
         description: "",
@@ -158,6 +167,23 @@ function CreateCourse() {
             return;
         }
 
+        // if (courseAuthors.length === 0) {
+        //     alert("At least one course author is required");
+        //     return;
+        // }
+
+        const newCourse = {
+            id: generateId(),
+            title: formData.title.trim(),
+            description: formData.description.trim(),
+            creationDate: new Date().toLocaleDateString("en-US"),
+            duration: parseInt(formData.duration),
+            authors: courseAuthors.map((author) => author.id),
+        };
+
+
+        onCreateCourse(newCourse);
+
         setFormData({
             title: "",
             description: "",
@@ -165,7 +191,8 @@ function CreateCourse() {
             authorName: "",
         });
         setCourseAuthors([]);
-        console.log("Course created with data:", formData);
+
+        console.log("Course created with data:", newCourse);
     };
 
     return (
@@ -184,6 +211,7 @@ function CreateCourse() {
                             type="text"
                             value={formData.title}
                             onChange={handleChange}
+                            hasError={!!errors.title}
                         />
                         {errors.title && (
                             <span className="error-message">
@@ -203,7 +231,9 @@ function CreateCourse() {
                             id="description"
                             value={formData.description}
                             onChange={handleChange}
-                            className="create-course-desc-field"
+                            className={`create-course-desc-field ${
+                                errors.description ? "input-error" : ""
+                            }`}
                         ></textarea>
                         {errors.description && (
                             <span className="error-message">
@@ -221,6 +251,7 @@ function CreateCourse() {
                                 type="text"
                                 value={formData.duration}
                                 onChange={handleChange}
+                                hasError={!!errors.duration}
                             />
                             {errors.duration && (
                                 <span className="error-message">
@@ -239,7 +270,7 @@ function CreateCourse() {
 
                     <div className="create-authors-container">
                         <div className="create-course-input-container">
-                            <legend className="create-course-subtitle">
+                            <legend className="create-course-subtitle author-legend">
                                 Authors
                             </legend>
                             <div className="author-input-row">
@@ -251,6 +282,7 @@ function CreateCourse() {
                                         type="text"
                                         value={formData.authorName}
                                         onChange={handleChange}
+                                        hasError={!!errors.authorName}
                                     />
                                     {errors.authorName && (
                                         <span className="error-message">
@@ -259,31 +291,40 @@ function CreateCourse() {
                                     )}
                                 </div>
                                 <Button
-                                    buttonText="CREATE AUTHOR"
+                                    buttonText={CREATE_AUTHOR_TEXT}
                                     onClick={handleCreateAuthor}
                                     className="primary-button"
                                 />
                             </div>
                         </div>
                         <div>
-                            <h3 className="create-course-subtitle">
+                            <h3 className="create-course-subtitle course-authors-title">
                                 Course Authors
                             </h3>
-                            <ul>
-                                {courseAuthors.map((author) => (
-                                    <AuthorItem
-                                        key={author.id}
-                                        id={author.id}
-                                        name={author.name}
-                                        onDelete={handleRemoveAuthorFromCourse}
-                                    />
-                                ))}
-                            </ul>
+                            {courseAuthors.length === 0 ? (
+                                <p className="author-empty-list">
+                                    Author list is empty
+                                </p>
+                            ) : (
+                                <ul>
+                                    {courseAuthors.map((author) => (
+                                        <AuthorItem
+                                            key={author.id}
+                                            id={author.id}
+                                            name={author.name}
+                                            onDelete={
+                                                handleRemoveAuthorFromCourse
+                                            }
+                                            showAddButton={false}
+                                        />
+                                    ))}
+                                </ul>
+                            )}
                         </div>
                     </div>
 
                     <div>
-                        <h3>Authors List</h3>
+                        <h3 className="authors-list-title">Authors List</h3>
                         <ul>
                             {allAuthors.map((author) => (
                                 <AuthorItem
@@ -292,14 +333,23 @@ function CreateCourse() {
                                     name={author.name}
                                     onAdd={handleAddAuthorToCourse}
                                     onDelete={handleDeleteAuthor}
+                                    showAddButton={true}
                                 />
                             ))}
                         </ul>
                     </div>
                 </div>
-
-                <Button buttonText="CANCEL" />
-                <Button buttonText="CREATE COURSE" />
+                <div className="create-course-actions">
+                    <Button
+                        buttonText={CANCEL_TEXT}
+                        className="primary-button"
+                    />
+                    <Button
+                        buttonText={CREATE_COURSE_TEXT}
+                        className="primary-button"
+                        type="submit"
+                    />
+                </div>
             </form>
         </>
     );

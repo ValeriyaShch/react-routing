@@ -9,6 +9,7 @@ interface InputProps {
     type: string;
     value?: string;
     name: string;
+    hasError?: boolean;
 }
 
 function Input({
@@ -20,6 +21,7 @@ function Input({
     placeholderText,
     value,
     name,
+    hasError,
 }: InputProps) {
     return (
         <div className="input-group">
@@ -27,7 +29,7 @@ function Input({
             <input
                 id={id}
                 type={type}
-                className={className}
+                className={hasError ? "input-error" : className}
                 placeholder={placeholderText}
                 onChange={onChange}
                 value={value}

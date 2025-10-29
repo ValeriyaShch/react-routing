@@ -60,3 +60,7 @@ export const LOGIN_TEXT = "LOGIN";
 export const LOGOUT_TEXT = "LOGOUT";
 export const SHOW_COURSE_TEXT = "SHOW COURSE";
 export const ADD_NEW_COURSE_TEXT = "ADD NEW COURSE";
+export const CREATE_COURSE_TEXT = "CREATE COURSE";
+export const CREATE_AUTHOR_TEXT = "CREATE AUTHOR";
+export const CANCEL_TEXT = "CANCEL";
+export const REGISTER_TEXT = "REGISTER";

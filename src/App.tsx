@@ -8,7 +8,13 @@ import "./common/css/reset.css";
 import Registration from "./components/Registration/Registration";
 import CreateCourse from "./components/CreateCourse/CreateCourse";
 
+import { useState } from "react";
+
 function App() {
+    const [courses, setCourses] = useState(mockedCoursesList);
+    const handleCreateCourse = (newCourse: any) => {
+        setCourses((prev) => [...prev, newCourse]);
+    };
     return (
         <>
             <Header />
@@ -16,13 +22,10 @@ function App() {
                 {mockedCoursesList.length === 0 ? (
                     <EmptyCourseList />
                 ) : (
-                    <Courses
-                        courses={mockedCoursesList}
-                        authors={mockedAuthorsList}
-                    />
+                    <Courses courses={courses} authors={mockedAuthorsList} />
                 )}
                 <Registration />
-                <CreateCourse />
+                <CreateCourse onCreateCourse={handleCreateCourse} />
             </main>
         </>
     );
