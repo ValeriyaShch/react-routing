@@ -5,6 +5,8 @@ import EmptyCourseList from "./components/EmptyCourseList/EmptyCourseList";
 
 import "./common/css/shared.css";
 import "./common/css/reset.css";
+import Registration from "./components/Registration/Registration";
+import CreateCourse from "./components/CreateCourse/CreateCourse";
 
 function App() {
     return (
@@ -19,6 +21,8 @@ function App() {
                         authors={mockedAuthorsList}
                     />
                 )}
+                <Registration />
+                <CreateCourse />
             </main>
         </>
     );

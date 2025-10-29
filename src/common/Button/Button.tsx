@@ -1,13 +1,21 @@
 interface ButtonProps {
-    buttonText: string;
+    buttonText?: string;
     onClick?: () => void;
     className?: string;
+    children?: React.ReactNode;
+    type?: "button" | "submit" | "reset";
 }
 
-function Button({ buttonText, onClick, className }: ButtonProps) {
+function Button({
+    buttonText,
+    onClick,
+    className,
+    children,
+    type = "button",
+}: ButtonProps) {
     return (
-        <button onClick={onClick} className={className}>
-            {buttonText}
+        <button type={type} onClick={onClick} className={className}>
+            {children || buttonText}
         </button>
     );
 }
