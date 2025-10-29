@@ -192,21 +192,23 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
 
         onCreateCourse(newCourse);
 
-        setFormData({
-            title: "",
-            description: "",
-            duration: "",
-            authorName: "",
-        });
+        setTimeout(() => {
+            setFormData({
+                title: "",
+                description: "",
+                duration: "",
+                authorName: "",
+            });
 
-        setCourseAuthors([]);
+            setCourseAuthors([]);
 
-        setErrors({
-            title: "",
-            description: "",
-            duration: "",
-            authorName: "",
-        });
+            setErrors({
+                title: "",
+                description: "",
+                duration: "",
+                authorName: "",
+            });
+        }, 0);
 
         console.log("Course created with data:", newCourse);
     };
@@ -316,7 +318,7 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
                             </h3>
                             {courseAuthors.length === 0 ? (
                                 <p className="author-empty-list">
-                                    Author list is empty
+                                    author list is empty
                                 </p>
                             ) : (
                                 <ul>
@@ -344,7 +346,7 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
                                     key={author.id}
                                     id={author.id}
                                     name={author.name}
-                                    onAdd={handleAddAuthorToCourse}
+                                    onButtonClick={handleAddAuthorToCourse}
                                     onDelete={handleDeleteAuthor}
                                     showAddButton={true}
                                 />
