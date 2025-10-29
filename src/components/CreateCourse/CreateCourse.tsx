@@ -4,11 +4,7 @@ import Button from "../../common/Button/Button";
 import { useState } from "react";
 import AuthorItem from "../AuthorItem/AuthorItem";
 import generateId from "../../helpers/generateId";
-import {
-    CREATE_AUTHOR_TEXT,
-    CREATE_COURSE_TEXT,
-    CANCEL_TEXT,
-} from "../../constants";
+import { CREATE_COURSE_TEXT, CANCEL_TEXT } from "../../constants";
 
 import "./createcourse.css";
 
@@ -18,7 +14,7 @@ interface Author {
 }
 
 interface CreateCourseProps {
-    onCreateCourse: (course: any) => void; 
+    onCreateCourse: (course: any) => void;
 }
 
 function CreateCourse({ onCreateCourse }: CreateCourseProps) {
@@ -138,21 +134,18 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
 
         const newErrors = {
             title:
-                formData.title.trim() === ""
-                    ? "Title is required"
-                    : formData.title.trim().length < 2
-                    ? "Title must be at least 2 characters"
+                formData.title.trim() === "" || formData.title.trim().length < 2
+                    ? "Title is required and should be at least 2 characters"
                     : "",
             description:
-                formData.description.trim() === ""
-                    ? "Description is required"
-                    : formData.description.trim().length < 2
-                    ? "Description must be at least 2 characters"
+                formData.description.trim() === "" ||
+                formData.description.trim().length < 2
+                    ? "Description is required and should be at least 2 characters"
                     : "",
             duration:
                 formData.duration.trim() === "" ||
                 parseInt(formData.duration) <= 0
-                    ? "Duration is required"
+                    ? "Duration is required and should be a number"
                     : "",
             authorName: "",
         };
@@ -167,11 +160,6 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
             return;
         }
 
-        // if (courseAuthors.length === 0) {
-        //     alert("At least one course author is required");
-        //     return;
-        // }
-
         const newCourse = {
             id: generateId(),
             title: formData.title.trim(),
@@ -180,7 +168,6 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
             duration: parseInt(formData.duration),
             authors: courseAuthors.map((author) => author.id),
         };
-
 
         onCreateCourse(newCourse);
 
@@ -200,9 +187,7 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
             <h1 className="create-course-title">Course edit/create page</h1>
             <form onSubmit={handleSubmit}>
                 <div className="create-course-container">
-                    <legend className="create-course-subtitle">
-                        Main Info
-                    </legend>
+                    <h2 className="create-course-subtitle">Main Info</h2>
                     <div className="create-course-input-container">
                         <Input
                             labelText="Title"
@@ -241,7 +226,7 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
                             </span>
                         )}
                     </div>
-                    <legend className="create-course-subtitle">Duration</legend>
+                    <h2 className="create-course-subtitle">Duration</h2>
                     <div className="create-course-duration-container">
                         <div className="create-course-input-container">
                             <Input
@@ -270,9 +255,9 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
 
                     <div className="create-authors-container">
                         <div className="create-course-input-container">
-                            <legend className="create-course-subtitle author-legend">
+                            <h2 className="create-course-subtitle author-legend">
                                 Authors
-                            </legend>
+                            </h2>
                             <div className="author-input-row">
                                 <div className="create-course-input-container">
                                     <Input
@@ -291,7 +276,7 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
                                     )}
                                 </div>
                                 <Button
-                                    buttonText={CREATE_AUTHOR_TEXT}
+                                    buttonText="Add author"
                                     onClick={handleCreateAuthor}
                                     className="primary-button"
                                 />
