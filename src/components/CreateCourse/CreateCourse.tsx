@@ -4,7 +4,11 @@ import Button from "../../common/Button/Button";
 import { useState } from "react";
 import AuthorItem from "../AuthorItem/AuthorItem";
 import generateId from "../../helpers/generateId";
-import { CREATE_COURSE_TEXT, CANCEL_TEXT } from "../../constants";
+import {
+    CREATE_AUTHOR_TEXT,
+    CREATE_COURSE_TEXT,
+    CANCEL_TEXT,
+} from "../../constants";
 
 import "./createcourse.css";
 
@@ -145,7 +149,7 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
             duration:
                 formData.duration.trim() === "" ||
                 parseInt(formData.duration) <= 0
-                    ? "Duration is required and should be a number"
+                    ? "Duration is required and should be greater than 0"
                     : "",
             authorName: "",
         };
@@ -276,7 +280,7 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
                                     )}
                                 </div>
                                 <Button
-                                    buttonText="Add author"
+                                    buttonText={CREATE_AUTHOR_TEXT}
                                     onClick={handleCreateAuthor}
                                     className="primary-button"
                                 />

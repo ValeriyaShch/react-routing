@@ -22,7 +22,7 @@ function AuthorItem({
             <span className="author-name">{name}</span>
             {showAddButton && onAdd && (
                 <Button
-                    buttonText="+"
+                    buttonText="Add author"
                     onClick={() => onAdd(id)}
                     className="add-button"
                 />
