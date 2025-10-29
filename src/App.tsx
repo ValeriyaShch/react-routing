@@ -5,16 +5,14 @@ import EmptyCourseList from "./components/EmptyCourseList/EmptyCourseList";
 
 import "./common/css/shared.css";
 import "./common/css/reset.css";
-import Registration from "./components/Registration/Registration";
-import CreateCourse from "./components/CreateCourse/CreateCourse";
 
-import { useState } from "react";
+// import { useState } from "react";
 
 function App() {
-    const [courses, setCourses] = useState(mockedCoursesList);
-    const handleCreateCourse = (newCourse: any) => {
-        setCourses((prev) => [...prev, newCourse]);
-    };
+    // const [courses, setCourses] = useState(mockedCoursesList);
+    // const handleCreateCourse = (newCourse: any) => {
+    //     setCourses((prev) => [...prev, newCourse]);
+    // };
     return (
         <>
             <Header />
@@ -22,10 +20,11 @@ function App() {
                 {mockedCoursesList.length === 0 ? (
                     <EmptyCourseList />
                 ) : (
-                    <Courses courses={courses} authors={mockedAuthorsList} />
+                    <Courses
+                        courses={mockedCoursesList}
+                        authors={mockedAuthorsList}
+                    />
                 )}
-                <Registration />
-                <CreateCourse onCreateCourse={handleCreateCourse} />
             </main>
         </>
     );
