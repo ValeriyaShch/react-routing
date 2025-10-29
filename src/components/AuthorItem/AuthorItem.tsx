@@ -12,11 +12,14 @@ interface AuthorItemProps {
 
 function AuthorItem({
     id,
-    name,
+    name = "John Doe",
     onAdd,
     onDelete,
     showAddButton = false,
 }: AuthorItemProps) {
+    // Визначити контекст використання на основі наявності кнопки Add
+    const deleteButtonText = showAddButton ? "Delete author" : "Remove author";
+
     return (
         <li data-id={id} className="author-item">
             <span className="author-name">{name}</span>
@@ -28,7 +31,7 @@ function AuthorItem({
                 />
             )}
             <Button
-                buttonText="Delete author"
+                buttonText={deleteButtonText}
                 onClick={() => onDelete(id)}
                 className="delete-button"
             />

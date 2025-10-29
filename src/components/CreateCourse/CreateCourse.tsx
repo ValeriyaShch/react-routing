@@ -133,6 +133,23 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
         setAllAuthors((prev) => prev.filter((a) => a.id !== authorId));
     };
 
+    const handleCancel = () => {
+        // Очистити форму
+        setFormData({
+            title: "",
+            description: "",
+            duration: "",
+            authorName: "",
+        });
+        setCourseAuthors([]);
+        setErrors({
+            title: "",
+            description: "",
+            duration: "",
+            authorName: "",
+        });
+    };
+
     const handleSubmit = (event: React.FormEvent) => {
         event.preventDefault();
 
@@ -181,7 +198,15 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
             duration: "",
             authorName: "",
         });
+
         setCourseAuthors([]);
+
+        setErrors({
+            title: "",
+            description: "",
+            duration: "",
+            authorName: "",
+        });
 
         console.log("Course created with data:", newCourse);
     };
@@ -330,7 +355,9 @@ function CreateCourse({ onCreateCourse }: CreateCourseProps) {
                 <div className="create-course-actions">
                     <Button
                         buttonText={CANCEL_TEXT}
+                        onClick={handleCancel}
                         className="primary-button"
+                        type="button"
                     />
                     <Button
                         buttonText={CREATE_COURSE_TEXT}
