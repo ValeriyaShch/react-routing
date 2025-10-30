@@ -5,6 +5,7 @@ import EmptyCourseList from "./components/EmptyCourseList/EmptyCourseList";
 
 import "./common/css/shared.css";
 import "./common/css/reset.css";
+// import CreateCourse from "./components/CreateCourse/CreateCourse";
 
 // import { useState } from "react";
 

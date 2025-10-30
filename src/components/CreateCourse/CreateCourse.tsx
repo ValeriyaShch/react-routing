@@ -1,7 +1,7 @@
 import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import AuthorItem from "../AuthorItem/AuthorItem";
 import generateId from "../../helpers/generateId";
 import {
@@ -43,26 +43,6 @@ function CreateCourse({ onCreateCourse, onCancel }: CreateCourseProps) {
     ]);
 
     const [courseAuthors, setCourseAuthors] = useState<Author[]>([]);
-    const [isSubmitted, setIsSubmitted] = useState(false);
-
-    useEffect(() => {
-        if (isSubmitted) {
-            setFormData({
-                title: "",
-                description: "",
-                duration: "",
-                authorName: "",
-            });
-            setCourseAuthors([]);
-            setErrors({
-                title: "",
-                description: "",
-                duration: "",
-                authorName: "",
-            });
-            setIsSubmitted(false);
-        }
-    }, [isSubmitted]);
 
     const formatDuration = (minutes: string): string => {
         const mins = parseInt(minutes) || 0;
@@ -217,8 +197,20 @@ function CreateCourse({ onCreateCourse, onCancel }: CreateCourseProps) {
 
         onCreateCourse(newCourse);
 
-        // Замість прямого очищення, встановити флаг
-        setIsSubmitted(true);
+        // Очистити форму синхронно одразу тут
+        setFormData({
+            title: "",
+            description: "",
+            duration: "",
+            authorName: "",
+        });
+        setCourseAuthors([]);
+        setErrors({
+            title: "",
+            description: "",
+            duration: "",
+            authorName: "",
+        });
 
         console.log("Course created with data:", newCourse);
     };
@@ -375,7 +367,7 @@ function CreateCourse({ onCreateCourse, onCancel }: CreateCourseProps) {
                         buttonText={CANCEL_TEXT}
                         onClick={handleCancel}
                         className="primary-button"
-                        type="button"
+                        type="reset"
                     />
                     <Button
                         buttonText={CREATE_COURSE_TEXT}
