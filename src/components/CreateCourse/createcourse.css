@@ -1,0 +1,113 @@
+.create-course-title {
+    color: rgba(51, 62, 72, 1);
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 45px;
+}
+
+.create-course-container {
+    border: 1px solid rgba(207, 207, 207, 1);
+    border-radius: 4px;
+    padding: 40px 80px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.create-course-subtitle {
+    color: rgba(51, 62, 72, 1);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.create-course-input-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.create-course-desc-label {
+    color: rgba(51, 62, 72, 1);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.create-course-desc-field {
+    min-height: 150px;
+    border: 1px solid rgba(207, 207, 207, 1);
+    border-radius: 4px;
+    padding: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.create-course-desc-field:focus {
+    border-color: rgba(0, 114, 152, 1);
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.create-course-desc-field.input-error {
+    border: 1px solid rgba(255, 0, 0, 1);
+}
+
+.create-course-duration-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 15px;
+}
+
+.create-course-time {
+    color: rgba(51, 62, 72, 1);
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+.duration-numbers {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.create-authors-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.author-input-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.author-input-row .primary-button {
+    height: 50px;
+    margin-top: 15px;
+}
+
+.author-legend {
+    margin-bottom: 25px;
+}
+
+.authors-list-title {
+    margin-bottom: 25px;
+    color: rgba(51, 62, 72, 1);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.create-course-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.course-authors-title {
+    margin-bottom: 25px;
+}
+
+.author-empty-list {
+    color: rgba(51, 62, 72, 1);
+    font-size: 16px;
+    font-style: regular;
+    text-align: center;
+}

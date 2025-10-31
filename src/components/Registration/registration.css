@@ -1,0 +1,40 @@
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.registration-title {
+    text-align: center;
+    margin-bottom: 36px;
+    color: rgba(51, 62, 72, 1);
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    max-width: 585px;
+    border: 1px solid rgba(207, 207, 207, 1);
+    border-radius: 4px;
+    padding: 70px 150px;
+}
+
+.login-field-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.toggle-form-text {
+    color: rgba(51, 62, 72, 1);
+}
+
+.login-link {
+    color: rgba(51, 62, 72, 1);
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 5px;
+}
