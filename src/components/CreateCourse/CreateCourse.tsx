@@ -11,6 +11,7 @@ import {
 } from "../../constants";
 
 import "./createcourse.css";
+import { useNavigate } from "react-router-dom";
 
 interface Author {
     id: string;
@@ -19,10 +20,9 @@ interface Author {
 
 interface CreateCourseProps {
     onCreateCourse: (course: any) => void;
-    onCancel?: () => void;
 }
 
-function CreateCourse({ onCreateCourse, onCancel }: CreateCourseProps) {
+function CreateCourse({ onCreateCourse }: CreateCourseProps) {
     const [formData, setFormData] = useState({
         title: "",
         description: "",
@@ -43,6 +43,8 @@ function CreateCourse({ onCreateCourse, onCancel }: CreateCourseProps) {
     ]);
 
     const [courseAuthors, setCourseAuthors] = useState<Author[]>([]);
+
+    const navigate = useNavigate();
 
     const formatDuration = (minutes: string): string => {
         const mins = parseInt(minutes) || 0;
@@ -135,7 +137,6 @@ function CreateCourse({ onCreateCourse, onCancel }: CreateCourseProps) {
     };
 
     const handleCancel = () => {
-        // Очистити форму
         setFormData({
             title: "",
             description: "",
@@ -149,10 +150,6 @@ function CreateCourse({ onCreateCourse, onCancel }: CreateCourseProps) {
             duration: "",
             authorName: "",
         });
-
-        if (onCancel) {
-            onCancel();
-        }
     };
 
     const handleSubmit = (event: React.FormEvent) => {
@@ -197,7 +194,6 @@ function CreateCourse({ onCreateCourse, onCancel }: CreateCourseProps) {
 
         onCreateCourse(newCourse);
 
-        // Очистити форму синхронно одразу тут
         setFormData({
             title: "",
             description: "",
@@ -213,6 +209,8 @@ function CreateCourse({ onCreateCourse, onCancel }: CreateCourseProps) {
         });
 
         console.log("Course created with data:", newCourse);
+
+        navigate("/courses");
     };
 
     return (

@@ -6,12 +6,11 @@ import Button from "../../common/Button/Button";
 import { LOGIN_TEXT } from "../../constants";
 
 import "./login.css";
+import { Link, useNavigate } from "react-router-dom";
 
-interface LoginProps {
-    onBackToRegistration?: () => void;
-}
+function Login() {
+    const navigate = useNavigate();
 
-function Login({ onBackToRegistration }: LoginProps) {
     const [formData, setFormData] = useState({
         email: "",
         password: "",
@@ -37,7 +36,7 @@ function Login({ onBackToRegistration }: LoginProps) {
         }
     };
 
-    const handleSubmit = (event: React.FormEvent) => {
+    const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
 
         const newErrors = {
@@ -56,7 +55,37 @@ function Login({ onBackToRegistration }: LoginProps) {
             return;
         }
 
-        setFormData({ email: "", password: "" });
+        try {
+            const response = await fetch("http://localhost:4000/login", {
+                method: "POST",
+                body: JSON.stringify(formData),
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            });
+
+            const result = await response.json();
+            console.log("Login successful:", result);
+
+            if (response.ok) {
+                localStorage.setItem("token", result.result);
+
+                setFormData({ email: "", password: "" });
+                setErrors({ email: "", password: "" });
+                navigate("/courses");
+            } else {
+                setErrors((prevErrors) => ({
+                    ...prevErrors,
+                    email: result.message || "Login failed.",
+                }));
+            }
+        } catch (error) {
+            setErrors((prevErrors) => ({
+                ...prevErrors,
+                email: "An error occurred during login.",
+            }));
+        }
+
         console.log("Registered with data:", formData);
     };
 
@@ -100,12 +129,9 @@ function Login({ onBackToRegistration }: LoginProps) {
                 <div>
                     <p className="toggle-form-text">
                         If you don't have an account you may{" "}
-                        <span
-                            onClick={onBackToRegistration}
-                            className="registration-link"
-                        >
+                        <Link to="/registration" className="registration-link">
                             Registration
-                        </span>
+                        </Link>
                     </p>
                 </div>
             </form>

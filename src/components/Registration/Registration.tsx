@@ -2,11 +2,11 @@ import { REGISTER_TEXT } from "../../constants";
 
 import Input from "../../common/Input/Input";
 import Button from "../../common/Button/Button";
-import Login from "../Login/Login";
 
 import { useState } from "react";
 
 import "./registration.css";
+import { Link, useNavigate } from "react-router-dom";
 
 function Registration() {
     const [formData, setFormData] = useState({
@@ -21,7 +21,7 @@ function Registration() {
         password: "",
     });
 
-    const [showLogin, setShowLogin] = useState(false);
+    const navigate = useNavigate();
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -38,7 +38,7 @@ function Registration() {
         }
     };
 
-    const handleSubmit = (event: React.FormEvent) => {
+    const handleSubmit = async (event: React.FormEvent) => {
         event.preventDefault();
 
         const newErrors = {
@@ -58,13 +58,34 @@ function Registration() {
             return;
         }
 
-        setFormData({ name: "", email: "", password: "" });
         console.log("Registered with data:", formData);
-    };
+        try {
+            const response = await fetch("http://localhost:4000/register", {
+                method: "POST",
+                body: JSON.stringify(formData),
+                headers: {
+                    "Content-Type": "application/json",
+                },
+            });
+            const result = await response.json();
 
-    if (showLogin) {
-        return <Login onBackToRegistration={() => setShowLogin(false)} />;
-    }
+            if (response.ok) {
+                setFormData({ name: "", email: "", password: "" });
+                setErrors({ name: "", email: "", password: "" });
+                navigate("/login");
+            } else {
+                setErrors((prevErrors) => ({
+                    ...prevErrors,
+                    email: result.message || "Registration failed.",
+                }));
+            }
+        } catch (error) {
+            setErrors((prevErrors) => ({
+                ...prevErrors,
+                email: "Network error. Please try again.",
+            }));
+        }
+    };
 
     return (
         <div className="form-container">
@@ -119,13 +140,10 @@ function Registration() {
                     type="submit"
                 />
                 <p className="toggle-form-text">
-                    If you have an account you may
-                    <span
-                        className="login-link"
-                        onClick={() => setShowLogin(true)}
-                    >
+                    If you have an account you may{" "}
+                    <Link to="/login" className="login-link">
                         Login
-                    </span>
+                    </Link>
                 </p>
             </form>
         </div>

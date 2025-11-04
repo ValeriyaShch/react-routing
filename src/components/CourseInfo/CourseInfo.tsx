@@ -3,40 +3,25 @@ import Button from "../../common/Button/Button";
 import { getCourseDuration } from "../../helpers/getCourseDuration";
 import { formatCreationDate } from "../../helpers/formatCreationDate";
 
-import { mockedAuthorsList } from "../../constants";
+import { useParams, Link } from "react-router-dom";
 
-interface CourseInfoProps {
-    id: string;
-    title: string;
-    description: string;
-    duration: number;
-    authors: string[];
-    creationDate: string;
-    authorsList: Array<{
-        id: string;
-        name: string;
-    }>;
-}
+import { mockedAuthorsList, mockedCoursesList } from "../../constants";
 
-function CourseInfo({
-    id,
-    title = "Course 1",
-    description = "Course 1 description",
-    duration = 60,
-    authors = [
-        "27cc3006-e93a-4748-8ca8-cf5a590426a0",
-        "f762978b-61eb-4096-812b-ebde22838167",
-    ],
-    creationDate = "01/01/2025",
-    authorsList = mockedAuthorsList,
-}: CourseInfoProps) {
+function CourseInfo() {
+    const { courseId } = useParams<{ courseId: string }>();
+
+    const course = mockedCoursesList.find((course) => course.id === courseId);
+
     const getAuthorsNames = (authorIds: string[]): string => {
         if (!authorIds || !Array.isArray(authorIds) || authorIds.length === 0) {
             return "name2, name3";
         }
 
         const authorNames = authorIds
-            .map((id) => authorsList.find((author) => author.id === id)?.name)
+            .map(
+                (id) =>
+                    mockedAuthorsList.find((author) => author.id === id)?.name
+            )
             .filter((name) => name !== undefined)
             .join(", ");
 
@@ -45,26 +30,31 @@ function CourseInfo({
 
     return (
         <div className="course-info">
-            <h1>{title}</h1>
+            <h1>{course?.title}</h1>
             <div className="course-details">
                 <p>
-                    <strong>ID:</strong> {id}
+                    <strong>ID:</strong> {courseId}
                 </p>
                 <p>
-                    <strong>Duration:</strong> {getCourseDuration(duration)}
+                    <strong>Duration:</strong>{" "}
+                    {getCourseDuration(course?.duration || 0)}
                 </p>
                 <p>
-                    <strong>Created:</strong> {formatCreationDate(creationDate)}
+                    <strong>Created:</strong>{" "}
+                    {formatCreationDate(course?.creationDate || "")}
                 </p>
                 <p>
-                    <strong>Authors:</strong> {getAuthorsNames(authors)}
+                    <strong>Authors:</strong>{" "}
+                    {getAuthorsNames(course?.authors || [])}
                 </p>
             </div>
             <div className="course-description">
                 <h2>Description</h2>
-                <p>{description}</p>
+                <p>{course?.description}</p>
             </div>
-            <Button buttonText="BACK" />
+            <Link to="/courses">
+                <Button buttonText="BACK" />
+            </Link>
         </div>
     );
 }
