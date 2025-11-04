@@ -12,6 +12,7 @@ import CourseInfo from "./components/CourseInfo/CourseInfo";
 import CreateCourse from "./components/CreateCourse/CreateCourse";
 
 import { useState } from "react";
+import PrivateRoute from "./components/PrivateRoute/PrivateRoute";
 
 function App() {
     const [courses, setCourses] = useState(mockedCoursesList);
@@ -45,17 +46,30 @@ function App() {
                     <Route
                         path="/courses"
                         element={
-                            <Courses
-                                courses={courses}
-                                authors={mockedAuthorsList}
-                            />
+                            <PrivateRoute>
+                                <Courses
+                                    courses={courses}
+                                    authors={mockedAuthorsList}
+                                />
+                            </PrivateRoute>
                         }
                     />
-                    <Route path="/courses/:courseId" element={<CourseInfo />} />
+                    <Route
+                        path="/courses/:courseId"
+                        element={
+                            <PrivateRoute>
+                                <CourseInfo />
+                            </PrivateRoute>
+                        }
+                    />
                     <Route
                         path="/courses/add"
                         element={
-                            <CreateCourse onCreateCourse={handleCreateCourse} />
+                            <PrivateRoute>
+                                <CreateCourse
+                                    onCreateCourse={handleCreateCourse}
+                                />
+                            </PrivateRoute>
                         }
                     />
                 </Routes>
