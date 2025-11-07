@@ -73,7 +73,7 @@ function CourseCard({
                         {formatCreationDate(creationDate)}
                     </span>
                 </p>
-                <Link to={`/courses/${id}`}>
+                <Link to={`/courses/add`}>
                     <Button
                         buttonText={SHOW_COURSE_TEXT}
                         onClick={handleShowCourse}
