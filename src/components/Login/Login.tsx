@@ -70,6 +70,10 @@ function Login() {
             if (response.ok) {
                 localStorage.setItem("token", result.result);
 
+                if (result.user && result.user.name) {
+                    localStorage.setItem("user", JSON.stringify(result.user));
+                }
+
                 setFormData({ email: "", password: "" });
                 setErrors({ email: "", password: "" });
                 navigate("/courses");

@@ -21,7 +21,7 @@ interface CoursesProps {
     }>;
 }
 
-function Courses({ courses, authors }: CoursesProps) {
+function Courses({ courses = [], authors = [] }: CoursesProps) {
     return (
         <>
             <SearchBar />

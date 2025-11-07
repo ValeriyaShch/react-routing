@@ -19,10 +19,17 @@ function Header() {
 
     useEffect(() => {
         const storedToken = localStorage.getItem("token");
+        const storedUser = localStorage.getItem("user");
+
         setToken(storedToken);
 
-        if (storedToken) {
-            setUser({ name: "John Dou" });
+        if (storedToken && storedUser) {
+            try {
+                const userData = JSON.parse(storedUser);
+                setUser(userData);
+            } catch (error) {
+                setUser({ name: "John" });
+            }
         } else {
             setUser(null);
         }
@@ -30,6 +37,7 @@ function Header() {
 
     const handleLogout = () => {
         localStorage.removeItem("token");
+        localStorage.removeItem("user"); // ✅ Також видалити дані користувача
         setToken(null);
         setUser(null);
         navigate("/login");
