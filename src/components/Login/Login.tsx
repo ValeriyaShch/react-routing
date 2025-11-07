@@ -71,7 +71,7 @@ function Login() {
                 localStorage.setItem("token", result.result);
 
                 if (result.user && result.user.name) {
-                    localStorage.setItem("user", JSON.stringify(result.user));
+                    localStorage.setItem("user", result.user.name);
                 }
 
                 setFormData({ email: "", password: "" });
