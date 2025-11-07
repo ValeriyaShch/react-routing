@@ -2,12 +2,12 @@ import Button from "../../common/Button/Button";
 import CourseCard from "./components/CourseCard/CourseCard";
 import SearchBar from "./components/SearchBar/SearchBar";
 
-import { ADD_NEW_COURSE_TEXT } from "../../constants";
+import { mockedCoursesList, mockedAuthorsList } from "../../constants";
 
 import { Link } from "react-router-dom";
 
 interface CoursesProps {
-    courses: Array<{
+    courses?: Array<{
         id: string;
         title: string;
         description: string;
@@ -15,13 +15,16 @@ interface CoursesProps {
         duration: number;
         authors: string[];
     }>;
-    authors: Array<{
+    authors?: Array<{
         id: string;
         name: string;
     }>;
 }
 
-function Courses({ courses = [], authors = [] }: CoursesProps) {
+function Courses({
+    courses = mockedCoursesList,
+    authors = mockedAuthorsList,
+}: CoursesProps) {
     return (
         <>
             <SearchBar />
@@ -38,10 +41,7 @@ function Courses({ courses = [], authors = [] }: CoursesProps) {
                 />
             ))}
             <Link to="/courses/add">
-                <Button
-                    buttonText={ADD_NEW_COURSE_TEXT}
-                    className="primary-button"
-                />
+                <Button buttonText="CREATE COURSE" className="primary-button" />
             </Link>
         </>
     );

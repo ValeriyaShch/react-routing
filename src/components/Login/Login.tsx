@@ -89,8 +89,6 @@ function Login() {
                 email: "An error occurred during login.",
             }));
         }
-
-        console.log("Registered with data:", formData);
     };
 
     return (

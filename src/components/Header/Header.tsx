@@ -11,7 +11,7 @@ import "./header.css";
 function Header() {
     const location = useLocation();
     const navigate = useNavigate();
-    const [user, setUser] = useState<string | null>(null);
+    const [user, setUser] = useState<{ name: string } | null>(null);
     const [token, setToken] = useState<string | null>(null);
 
     const isAuthPage =
@@ -28,7 +28,7 @@ function Header() {
                 const userData = JSON.parse(storedUser);
                 setUser(userData);
             } catch (error) {
-                setUser("John");
+                setUser({ name: "John" });
             }
         } else {
             setUser(null);
@@ -37,7 +37,7 @@ function Header() {
 
     const handleLogout = () => {
         localStorage.removeItem("token");
-        localStorage.removeItem("user"); // ✅ Також видалити дані користувача
+        localStorage.removeItem("user");
         setToken(null);
         setUser(null);
         navigate("/login");
@@ -52,9 +52,11 @@ function Header() {
             <Logo />
             {!isAuthPage && (
                 <div className="header-user-info">
-                    {token && user ? (
+                    {token ? (
                         <>
-                            <span className="user-name">{user}</span>
+                            {user?.name && (
+                                <span className="user-name">{user.name}</span>
+                            )}
                             <Button
                                 buttonText="LOGOUT"
                                 className="primary-button"
