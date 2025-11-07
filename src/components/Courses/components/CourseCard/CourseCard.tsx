@@ -7,6 +7,8 @@ import { mockedAuthorsList } from "../../../../constants";
 
 import "./courseCard.css";
 
+import { Link } from "react-router-dom";
+
 interface CourseCardProps {
     id: string;
     title: string;
@@ -21,6 +23,7 @@ interface CourseCardProps {
 }
 
 function CourseCard({
+    id,
     title = "Course Title",
     description = "Course Description",
     authors = ["000000-00-000-000-00000", "1111-1111-1111-1111-111111"],
@@ -70,11 +73,13 @@ function CourseCard({
                         {formatCreationDate(creationDate)}
                     </span>
                 </p>
-                <Button
-                    buttonText={SHOW_COURSE_TEXT}
-                    onClick={handleShowCourse}
-                    className="primary-button"
-                />
+                <Link to={`/courses/${id}`}>
+                    <Button
+                        buttonText={SHOW_COURSE_TEXT}
+                        onClick={handleShowCourse}
+                        className="primary-button"
+                    />
+                </Link>
             </div>
         </article>
     );

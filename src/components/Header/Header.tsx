@@ -54,9 +54,9 @@ function Header() {
                 <div className="header-user-info">
                     {token ? (
                         <>
-                            {user?.name && (
-                                <span className="user-name">{user.name}</span>
-                            )}
+                            <span className="user-name">
+                                {user?.name || "User"}
+                            </span>
                             <Button
                                 buttonText="LOGOUT"
                                 className="primary-button"
