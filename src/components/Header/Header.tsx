@@ -11,7 +11,7 @@ import "./header.css";
 function Header() {
     const location = useLocation();
     const navigate = useNavigate();
-    const [user, setUser] = useState<{ name: string } | null>(null);
+    const [user, setUser] = useState<string | null>(null);
     const [token, setToken] = useState<string | null>(null);
 
     const isAuthPage =
@@ -28,7 +28,7 @@ function Header() {
                 const userData = JSON.parse(storedUser);
                 setUser(userData);
             } catch (error) {
-                setUser({ name: "John" });
+                setUser("John");
             }
         } else {
             setUser(null);
@@ -54,7 +54,7 @@ function Header() {
                 <div className="header-user-info">
                     {token && user ? (
                         <>
-                            <span className="user-name">{user.name}</span>
+                            <span className="user-name">{user}</span>
                             <Button
                                 buttonText="LOGOUT"
                                 className="primary-button"
