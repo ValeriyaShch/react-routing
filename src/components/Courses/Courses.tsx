@@ -28,6 +28,10 @@ function Courses({
     return (
         <>
             <SearchBar />
+            <Link to="/courses/add">
+                <Button buttonText="CREATE COURSE" className="primary-button" />
+            </Link>
+
             {courses.map((course) => (
                 <CourseCard
                     key={course.id}
@@ -40,9 +44,6 @@ function Courses({
                     authorsList={authors}
                 />
             ))}
-            <Link to="/courses/add">
-                <Button buttonText="CREATE COURSE" className="primary-button" />
-            </Link>
         </>
     );
 }
